@@ -1,0 +1,76 @@
+{
+	"$schema": "https://nova.loremus.gay/nova.json",
+	"name": "Lychee",
+	"tagline": "Type-safe OpenAPI documentation powered by Zod",
+	"description": {
+		"project": "Lychee is a framework-independent TypeScript library for generating OpenAPI 3.0 documentation from Zod schemas. It provides a fluent API for documenting routes, parameters, request bodies, responses, servers, and middleware.",
+		"technical": "Built around an mutable OpenAPI document model, Lychee converts Zod objects and types into OpenAPI JSON Schema. Its operation, middleware, and parameter builders compose route metadata while documentFunction provides inferred TypeScript request and response types."
+	},
+	"urls": {
+		"homepage": "https://github.com/Loremus299/Lychee",
+		"repository": "https://github.com/Loremus299/Lychee",
+		"npm": "https://www.npmjs.com/package/@loremus299/lychee",
+		"issues": "https://github.com/Loremus299/Lychee/issues"
+	},
+	"tech": [
+		"TypeScript",
+		"Zod",
+		"OpenAPI 3.0",
+		"JSON Schema",
+		"tsdown",
+		"ESM",
+		"CommonJS"
+	],
+	"highlights": [
+		"Uses Zod schemas as the source of truth for API documentation",
+		"Generates OpenAPI 3.0 JSON Schema directly with Zod",
+		"Supports path, query, header, and cookie parameters",
+		"Provides reusable nested middleware configurations",
+		"Infers request and response types for TypeScript handlers",
+		"Framework-independent and compatible with modern backend stacks",
+		"Publishes both ESM and CommonJS builds with declarations"
+	],
+	"features": [
+		{
+			"name": "OpenAPI Document Builder",
+			"description": "Creates and maintains an OpenAPI document using a simple fluent API.",
+			"implementation": "The Aril class initializes the document and exposes methods for defining servers, routes, operations, and middleware. Operations are stored by path and HTTP method inside the document's paths object.",
+			"tech": ["TypeScript", "OpenAPI 3.0"]
+		},
+		{
+			"name": "Zod-Based Parameter Documentation",
+			"description": "Converts Zod object schemas into documented path, query, header, and cookie parameters.",
+			"implementation": "ArilOperation converts Zod objects using toJSONSchema with the openapi-3.0 target, then generates an OpenAPI parameter for each field. Path parameters are always required, while other parameters follow Zod's generated required-field list.",
+			"tech": ["Zod", "JSON Schema", "OpenAPI 3.0"]
+		},
+		{
+			"name": "Request and Response Schemas",
+			"description": "Documents request bodies and status-specific response media types.",
+			"implementation": "Request bodies and responses accept Zod types, media types, descriptions, and required flags. Zod schemas are converted into OpenAPI-compatible JSON Schemas and attached to the operation.",
+			"tech": ["Zod", "OpenAPI 3.0"]
+		},
+		{
+			"name": "Reusable Middleware Groups",
+			"description": "Combines schemas and metadata across nested route groups.",
+			"implementation": "ArilMiddleware prefixes route paths, merges Zod path, query, header, and cookie objects, inherits request bodies, and combines response definitions.",
+			"tech": ["TypeScript", "Zod"]
+		},
+		{
+			"name": "Typed Handler Generation",
+			"description": "Infers request and response types directly from documentation schemas.",
+			"implementation": "documentFunction creates conditional generic types for present path, query, header, cookie, and body schemas. It returns an identity wrapper that constrains handler implementations to the inferred request and response types.",
+			"tech": ["TypeScript", "Zod", "Generic Types"]
+		},
+		{
+			"name": "Cross-Module Package Distribution",
+			"description": "Provides usable ESM and CommonJS package outputs.",
+			"implementation": "tsdown builds the src/index.ts entry into ESM and CJS bundles while generating declarations for package consumers.",
+			"tech": ["tsdown", "ESM", "CommonJS", "TypeScript"]
+		}
+	],
+	"status": "maintained",
+	"presentation": {
+		"poster": "https://github.com/Loremus299/Lychee",
+		"logo": "https://github.com/Loremus299/Lychee"
+	}
+}
