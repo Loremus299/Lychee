@@ -349,7 +349,5 @@ Lychee generates:
 ## Dependencies
 
 - `zod`: ^4.6.7 (schema validation)
-- `tsdown`: ^0.23.1 (build tool)
-- `typescript`: ^7.0.2
 
 ---
