@@ -328,10 +328,6 @@ op.response(200, "OK", "application/json", UserSchema);
 // ❌ Incomplete schema
 op.path(z.object({}));
 // Provide meaningful schema with descriptions
-
-// ❌ Forgetting documentFunction
-const handler = (req: { query: { limit: number } }) => ...;
-// Use op.documentFunction({...})(handler) for type safety
 ```
 
 ---
